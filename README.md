@@ -1,69 +1,75 @@
-# 이미지 수집함
+# Image Collector
 
-웹페이지 이미지를 모아 두는 크롬 확장 프로그램입니다.
+A Chrome extension for collecting and organizing images from web pages.
 
-기존 이미지 다운로더들은 팝업 방식이라 페이지를 한 번만 클릭해도 창이 닫히고, 다시 스캔하면 이전 목록이 날아가서 불편했습니다. 그래서 크롬 사이드 패널에 붙여 두고 계속 쓸 수 있게 만들었습니다. 패널은 브라우저 오른쪽에 고정되고, 그만큼 페이지가 옆으로 좁아집니다. 페이지를 넘기거나 클릭해도 패널은 그대로 열려 있습니다.
+Most existing image downloaders use popups that close as soon as you click anywhere on the page. Rescanning also clears the previous image list, making it inconvenient to collect images across multiple pages.
 
-## 할 수 있는 것
+Image Collector solves these problems by using Chrome's side panel. The panel stays open on the right side of your browser, resizing the webpage to make room for it. It remains open even when you click on the page or navigate between pages.
 
-- 페이지의 이미지 스캔 (`blob:`, `data:` 주소 이미지 포함, 원하면 CSS 배경 이미지까지)
-- 자동 감지를 켜 두면 페이지를 넘길 때마다 새 이미지를 알아서 목록에 추가
-- 같은 이미지는 주소가 달라도 하나만 저장 (파일 내용으로 비교)
-- 크기, 용량, 형식으로 거르기
-- 끌어서 놓거나 ↑↓ 버튼으로 순서 바꾸기
-- 썸네일을 눌러 크게 보기
-- 한 장씩 저장하거나, 고른 것만 ZIP이나 PDF로 묶어 저장
-- 목록은 브라우저에 저장되므로 크롬을 껐다 켜도 남아 있음
+## Features
 
-모든 처리는 내 컴퓨터 안에서 끝납니다. 따로 서버로 보내는 데이터는 없고, 외부 라이브러리도 쓰지 않았습니다.
+- Scan images on web pages, including `blob:` and `data:` URLs, with optional CSS background image detection.
+- Automatically detect and collect new images as you navigate between pages.
+- Detect duplicate images by comparing file contents, even when their URLs are different.
+- Filter images by dimensions, file size, and format.
+- Reorder images using drag and drop or the ↑/↓ buttons.
+- Click thumbnails to preview images at a larger size.
+- Download individual images or export selected images as a ZIP or PDF file.
+- Keep collected images in persistent browser storage, even after restarting Chrome.
 
-## 설치
+All processing takes place locally on your device. No data is sent to external servers, and no third-party libraries are used.
 
-아직 크롬 웹 스토어에는 올리지 않아서 직접 불러와야 합니다.
+## Installation
 
-1. [Releases](https://github.com/dev-free-as/image-collector/releases)에서 최신 zip 파일을 받아 압축을 풉니다. 저장소를 clone했다면 `extension` 폴더를 쓰면 됩니다.
-2. 크롬 주소창에 `chrome://extensions`를 입력합니다.
-3. 오른쪽 위 **개발자 모드**를 켭니다.
-4. **압축해제된 확장 프로그램을 로드합니다**를 누르고 폴더를 선택합니다.
-5. 툴바의 퍼즐 아이콘에서 "이미지 수집함"을 고정해 두면 편합니다.
+Image Collector is not yet available on the Chrome Web Store, so you will need to install it manually.
 
-크롬 116 이상이 필요합니다.
+1. Download the latest ZIP file from [Releases](https://github.com/dev-free-as/image-collector/releases) and extract it. If you have cloned the repository, use the `extension` folder instead.
+2. Navigate to `chrome://extensions` in Chrome.
+3. Enable **Developer mode** in the upper-right corner.
+4. Click **Load unpacked** and select the extension folder.
+5. Pin **Image Collector** using the puzzle icon in the Chrome toolbar for easy access.
 
-## 사용법
+Requires Chrome 116 or later.
 
-툴바 아이콘을 누르면 오른쪽에 패널이 열립니다. 패널 왼쪽 경계선을 끌면 폭을 조절할 수 있습니다.
+## Usage
 
-**스캔**을 누르면 지금 화면에 있는 이미지가 목록에 들어갑니다. 여러 페이지를 넘기며 모으려면 **자동 감지**를 켜고 그냥 페이지를 넘기면 됩니다. **누적**을 끄면 스캔할 때마다 목록을 비우고 새로 담습니다.
+Click the extension icon in the toolbar to open the side panel on the right. You can adjust its width by dragging the left edge of the panel.
 
-원하는 이미지만 체크한 뒤 **선택 ZIP**이나 **선택 PDF**를 누르면 됩니다. 파일은 다운로드 폴더 안의 `image-collector` 폴더에 저장됩니다. PDF는 원본 크기나 A4에 맞춘 크기 중에서 고를 수 있습니다.
+Click **Scan** to collect images from the current page. To collect images across multiple pages, enable **Auto Detect** and simply navigate through the pages. If you disable **Accumulate**, the existing list will be cleared before each new scan.
 
-"이 페이지에 접근할 권한이 없습니다"라는 문구가 뜨면 툴바 아이콘을 한 번 더 누르거나 **사이트 접근 허용**을 눌러 주세요. 문제가 생기면 패널 아래쪽 **로그**를 열어 보면 원인이 대략 나옵니다.
+Select the images you want to download, then click **Selected ZIP** or **Selected PDF**. Files are saved in the `image-collector` subfolder of your Downloads folder. When exporting to PDF, you can choose between original image dimensions and A4 page sizing.
 
-## 알아 둘 점
+If you see a message saying that the extension does not have permission to access the current page, click the toolbar icon again or select **Allow Site Access**.
 
-- 화면에 실제로 그려진 이미지만 가져옵니다. 다른 도메인의 iframe 안이나 canvas에 직접 그린 그림은 가져오지 못합니다.
-- 페이지가 이미지 주소를 이미 지워 버린 경우에는 화면에 보이는 그림을 PNG로 다시 저장합니다. 이때는 원본 파일과 바이트가 다를 수 있습니다.
-- PDF로 만들 때 JPEG가 아닌 이미지는 흰 배경 JPEG로 바꿔서 넣습니다. 그래서 투명한 부분은 흰색이 됩니다.
-- `chrome://` 페이지나 웹 스토어에서는 크롬 정책상 동작하지 않습니다.
+If something goes wrong, open the **Logs** section at the bottom of the panel to help identify the issue.
 
-## 사용 범위
+## Limitations
 
-이 프로그램은 페이지가 이미 화면에 띄운 이미지를 읽기만 합니다. DRM이나 로그인 같은 보호 장치를 우회하는 기능은 없고, 앞으로도 넣을 생각이 없습니다. 직접 만들었거나 저장해도 되는 이미지에만 써 주세요. 저작권이 있는 콘텐츠를 무단으로 저장하거나 퍼뜨리는 것은 사용하는 사람의 책임입니다.
+- Only images that are actually rendered on the page can be collected. Images inside cross-origin iframes or graphics drawn directly onto a canvas cannot be collected.
+- If a page has already revoked or removed an image URL, the displayed image is saved as a PNG instead. In this case, the saved file may differ from the original at the byte level.
+- When exporting to PDF, non-JPEG images are converted to JPEG with a white background. Transparent areas will therefore appear white.
+- Due to Chrome's security policies, the extension does not work on `chrome://` pages or the Chrome Web Store.
 
-개인정보 관련 내용은 [PRIVACY.md](PRIVACY.md)에 적어 두었습니다.
+## Acceptable Use
 
-## 직접 수정해서 쓰기
+This extension only reads images that have already been rendered on a webpage. It does not bypass DRM, authentication, or other access protection mechanisms, and there are no plans to implement such features.
 
-`extension` 폴더가 확장 프로그램 본체입니다. 빌드 과정이 없어서 파일을 고친 뒤 `chrome://extensions`에서 새로고침만 누르면 바로 반영됩니다.
+Please use this extension only with images you have created or have permission to save. Users are responsible for ensuring that their use of the extension complies with applicable copyright laws, including restrictions on unauthorized downloading and distribution.
 
-- `sidepanel.js`: 패널 화면과 동작
-- `content/collector.js`: 페이지에 들어가서 이미지를 찾는 부분
-- `lib/`: 저장(IndexedDB), ZIP, PDF 만드는 코드
+For more information about privacy, see [PRIVACY.md](PRIVACY.md).
 
-배포용 zip이 필요하면 `npm run pack`을 실행하세요. `dist` 폴더에 만들어집니다.
+## Development
 
-버그 제보나 개선 아이디어는 이슈로 남겨 주세요.
+The `extension` folder contains the extension source code. No build process is required. After modifying the files, simply reload the extension from `chrome://extensions` to apply your changes.
 
-## 라이선스
+- `sidepanel.js`: Side panel interface and functionality.
+- `content/collector.js`: Content script responsible for detecting and collecting images from web pages.
+- `lib/`: IndexedDB storage and ZIP/PDF generation utilities.
+
+To create a distributable ZIP package, run `npm run pack`. The generated package will be available in the `dist` folder.
+
+Bug reports, feature requests, and suggestions are welcome through GitHub Issues.
+
+## License
 
 MIT
