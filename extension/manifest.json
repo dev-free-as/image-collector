@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "이미지 수집함 (Image Collector Side Panel)",
+  "short_name": "이미지 수집함",
+  "version": "1.0.0",
+  "description": "사이드 패널에서 페이지 이미지를 누적 수집하고, 중복 제거·정렬·ZIP/PDF 내보내기를 로컬에서 처리합니다.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "activeTab", "scripting", "downloads", "storage", "unlimitedStorage"],
+  "optional_host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": {
+    "default_title": "이미지 수집함 열기",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' blob: data: http: https:"
+  }
+}

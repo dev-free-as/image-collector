@@ -1,0 +1,24 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check extension/sidepanel.js && node --check extension/content/collector.js && node --check extension/background.js
+      - run: node -e "JSON.parse(require('fs').readFileSync('extension/manifest.json','utf8'))"
+      - run: npm run pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension-zip
+          path: dist/*.zip

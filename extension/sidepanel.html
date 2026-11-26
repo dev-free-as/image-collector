@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이미지 수집함</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="row">
+      <button id="btnScan" class="primary" title="현재 탭의 이미지를 수집해 목록에 추가">스캔</button>
+      <label class="toggle" title="페이지에서 새 이미지가 나타날 때마다 자동으로 추가"><input type="checkbox" id="chkWatch"> 자동 감지</label>
+      <label class="toggle" title="끄면 스캔할 때마다 기존 목록을 비웁니다"><input type="checkbox" id="chkAppend" checked> 누적</label>
+      <label class="toggle" title="CSS background-image 도 수집 (느릴 수 있음)"><input type="checkbox" id="chkBg"> 배경</label>
+    </div>
+    <div class="row" id="permRow" hidden>
+      <span class="warn">이 페이지에 접근할 권한이 없습니다.</span>
+      <button id="btnPerm">사이트 접근 허용</button>
+    </div>
+    <div class="row filters">
+      <label>가로≥<input type="number" id="fMinW" min="0" step="10" value="0">px</label>
+      <label>세로≥<input type="number" id="fMinH" min="0" step="10" value="0">px</label>
+      <label>용량≥<input type="number" id="fMinKB" min="0" step="1" value="0">KB</label>
+      <select id="fMime" title="형식">
+        <option value="all">모든 형식</option>
+        <option value="image/jpeg">JPEG</option>
+        <option value="image/png">PNG</option>
+        <option value="image/webp">WebP</option>
+        <option value="image/gif">GIF</option>
+        <option value="image/svg+xml">SVG</option>
+      </select>
+    </div>
+    <div class="row">
+      <button id="btnSelAll">전체 선택</button>
+      <button id="btnSelNone">선택 해제</button>
+      <button id="btnDelSel">선택 삭제</button>
+      <button id="btnClear" class="danger">초기화</button>
+    </div>
+    <div class="row">
+      <button id="btnZip">선택 ZIP</button>
+      <button id="btnPdf">선택 PDF</button>
+      <select id="pdfSize" title="PDF 페이지 크기">
+        <option value="image">원본 크기</option>
+        <option value="a4">A4 맞춤</option>
+      </select>
+    </div>
+    <div class="status">
+      <progress id="prog" max="1" value="0" hidden></progress>
+      <span id="statusText">준비</span>
+    </div>
+    <div class="counts" id="counts"></div>
+  </header>
+
+  <main id="grid" class="grid" aria-live="polite"></main>
+  <p id="empty" class="empty">아직 수집된 이미지가 없습니다. 웹페이지에서 <b>스캔</b>을 누르세요.</p>
+
+  <details id="logBox">
+    <summary>로그 <button id="btnLogClear" class="mini">지우기</button></summary>
+    <ol id="log"></ol>
+  </details>
+
+  <dialog id="preview">
+    <form method="dialog"><button class="close" aria-label="닫기">✕</button></form>
+    <img id="previewImg" alt="">
+    <div id="previewMeta"></div>
+  </dialog>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

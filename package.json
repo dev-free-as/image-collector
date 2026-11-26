@@ -1,0 +1,19 @@
+{
+  "name": "image-collector-sidepanel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome MV3 side-panel image collector (local-only)",
+  "scripts": {
+    "icons": "node tools/make-icons.mjs",
+    "pack": "node tools/pack.mjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dev-free-as/image-collector.git"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
