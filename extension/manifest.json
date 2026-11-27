@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "이미지 수집함 (Image Collector Side Panel)",
   "short_name": "이미지 수집함",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "사이드 패널에서 페이지 이미지를 누적 수집하고, 중복 제거·정렬·ZIP/PDF 내보내기를 로컬에서 처리합니다.",
   "minimum_chrome_version": "116",
   "permissions": ["sidePanel", "activeTab", "scripting", "downloads", "storage", "unlimitedStorage"],

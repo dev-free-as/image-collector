@@ -7,16 +7,21 @@ export async function sha256Hex(buf) {
 }
 
 export function dataUrlToBlob(dataUrl) {
-  const m = /^data:([^;,]*)(;base64)?,(.*)$/s.exec(dataUrl);
-  if (!m) throw new Error('잘못된 data URL');
-  const mime = m[1] || 'application/octet-stream';
+  if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) throw new Error('잘못된 data URL');
+  const comma = dataUrl.indexOf(',');
+  if (comma < 0) throw new Error('빈 응답 (0 바이트)');
+  // 서버가 "image/jpeg;charset=UTF-8" 처럼 매개변수를 붙여 보내는 경우도 처리
+  const params = dataUrl.slice(5, comma).split(';').map((s) => s.trim());
+  const isBase64 = params.some((p) => p.toLowerCase() === 'base64');
+  const mime = (params[0] || 'application/octet-stream').toLowerCase();
+  const payload = dataUrl.slice(comma + 1);
   let bytes;
-  if (m[2]) {
-    const bin = atob(m[3]);
+  if (isBase64) {
+    const bin = atob(payload);
     bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   } else {
-    bytes = new TextEncoder().encode(decodeURIComponent(m[3]));
+    bytes = new TextEncoder().encode(decodeURIComponent(payload));
   }
   return new Blob([bytes], { type: mime });
 }

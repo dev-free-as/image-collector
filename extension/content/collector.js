@@ -83,6 +83,7 @@
       const r = await fetch(c.url);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const blob = await r.blob();
+      if (!blob.size) throw new Error('빈 응답 (0 바이트)');
       return { ...base, dataUrl: await blobToDataUrl(blob), method: c.url.startsWith('blob:') ? 'blob' : 'fetch' };
     } catch (e) { fetchErr = e; }
     try {
